@@ -35,7 +35,7 @@
   - Dependencies: Task 4.
   - Estimated scope: Medium.
 
-- [ ] **Task 6: Add boost, checkpoint, fall recovery, and collision response**
+- [x] **Task 6: Add boost, checkpoint, fall recovery, and collision response**
   - Acceptance: Boosts add bounded velocity, checkpoints update respawn state, falls recover safely, and collisions do not tunnel at game speed.
   - Verification: Focused headless tests and a native/browser obstacle run.
   - Dependencies: Tasks 4-5.
@@ -52,19 +52,19 @@
   - [ ] Native movement smoke test is playable.
   - [ ] No known tunnelling or frame-rate-dependent motion defects.
 
-- [ ] **Task 8: Build the first tutorial course and readable start/goal route**
+- [x] **Task 8: Build the first tutorial course and readable start/goal route**
   - Acceptance: A designed level teaches motion, braking/jumping/boosts progressively and has a clear goal.
   - Verification: Manual browser completion and route review.
   - Dependencies: Core movement checkpoint.
   - Estimated scope: Medium.
 
-- [ ] **Task 9: Add collectibles, checkpoints, finish trigger, hazards, and respawn**
+- [x] **Task 9: Add collectibles, checkpoints, finish trigger, hazards, and respawn**
   - Acceptance: Each system activates once or deterministically, tracks state, and survives restart/replay.
   - Verification: Automated state tests plus browser interaction test.
   - Dependencies: Task 8.
   - Estimated scope: Medium.
 
-- [ ] **Task 10: Add timer, speed, score, completion summary, pause, restart, and level selection UI**
+- [x] **Task 10: Add timer, speed, score, completion summary, pause, restart, and level selection UI**
   - Acceptance: State transitions and summaries are correct and visible at common desktop resolutions.
   - Verification: Headless state/score tests and browser UI smoke test.
   - Dependencies: Tasks 8-9.

@@ -119,15 +119,15 @@ fn apply_movement(
 
     if let Ok(mut velocity) = query.single_mut() {
         if input != Vec2::ZERO {
-            let direction = Vec3::new(input.x, 0.0, -input.y).normalize();
-            velocity.x += direction.x * 12.0 * time.delta_secs();
-            velocity.z += direction.z * 12.0 * time.delta_secs();
+            let acceleration = movement_acceleration((input.x, -input.y), 12.0, 0.0, 18.0);
+            velocity.x += acceleration.x * time.delta_secs();
+            velocity.z += acceleration.z * time.delta_secs();
         }
 
         let braking = keyboard.pressed(KeyCode::Space);
         if braking {
-            velocity.x *= 0.92_f32.powf(time.delta_secs() * 60.0);
-            velocity.z *= 0.92_f32.powf(time.delta_secs() * 60.0);
+            velocity.x = clamp_after_brake(velocity.x, 18.0, time.delta_secs());
+            velocity.z = clamp_after_brake(velocity.z, 18.0, time.delta_secs());
         }
 
         let planar = Vec3::new(velocity.x, 0.0, velocity.z);

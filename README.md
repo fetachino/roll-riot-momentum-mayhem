@@ -13,6 +13,7 @@ The current build contains:
 - Avian 3D rigid-body collisions
 - A prototype floating course
 - A smooth follow camera
+- A live title, HUD, pause, collectible, checkpoint, boost, and finish flow
 - Native and WebAssembly build paths
 
 This is an active vertical-slice build. It is not yet the complete five-level public release.

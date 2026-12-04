@@ -1,6 +1,8 @@
+mod movement;
 mod state;
 
 use bevy::prelude::*;
+use movement::MovementPlugin;
 use state::StatePlugin;
 
 fn main() {
@@ -15,5 +17,6 @@ fn main() {
             ..default()
         }))
         .add_plugins(StatePlugin)
+        .add_plugins(MovementPlugin)
         .run();
 }

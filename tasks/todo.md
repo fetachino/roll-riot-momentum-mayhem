@@ -23,13 +23,13 @@
   - [ ] WASM target/toolchain can compile or the blocker is recorded.
   - [x] Repository status and remote are clean and documented.
 
-- [ ] **Task 4: Implement roll, steering, braking, jump, air-control, and slope inputs**
+- [x] **Task 4: Implement roll, steering, braking, jump, air-control, and slope inputs**
   - Acceptance: Input creates reproducible acceleration and braking in fixed-step tests.
   - Verification: Headless movement tests and a native control test.
   - Dependencies: Foundation checkpoint.
   - Estimated scope: Medium.
 
-- [ ] **Task 5: Add ball rotation and frame-rate-independent momentum tuning**
+- [x] **Task 5: Add ball rotation and frame-rate-independent momentum tuning**
   - Acceptance: Transform rotates with surface motion and fixed-step movement matches across frame rates.
   - Verification: Unit tests for speed/braking and a 30/144 FPS probe or equivalent browser test.
   - Dependencies: Task 4.
@@ -41,7 +41,7 @@
   - Dependencies: Tasks 4-5.
   - Estimated scope: Medium.
 
-- [ ] **Task 7: Implement camera follow, look-ahead, and constrained camera feedback**
+- [x] **Task 7: Implement camera follow, look-ahead, and constrained camera feedback**
   - Acceptance: Camera tracks the ball smoothly, looks ahead with speed, and never causes unstable platform readability.
   - Verification: Native/browser visual smoke test.
   - Dependencies: Task 4.

@@ -13,7 +13,7 @@ pub struct MovementPlugin;
 impl Plugin for MovementPlugin {
     fn build(&self, app: &mut App) {
         app.add_plugins(PhysicsPlugins::default())
-            .add_systems(Startup, setup_course)
+            .add_systems(OnEnter(crate::state::AppState::Playing), setup_course)
             .add_systems(FixedUpdate, (apply_movement, apply_jump, rotate_ball))
             .add_systems(Update, follow_ball);
     }
@@ -23,7 +23,13 @@ fn setup_course(
     mut commands: Commands,
     mut meshes: ResMut<Assets<Mesh>>,
     mut materials: ResMut<Assets<StandardMaterial>>,
+    level: Res<crate::levels::LevelSelection>,
+    mut loaded: ResMut<crate::levels::CourseLoaded>,
 ) {
+    if loaded.0 {
+        return;
+    }
+    loaded.0 = true;
     commands.spawn((
         PlayerBall,
         RigidBody::Dynamic,
@@ -37,7 +43,7 @@ fn setup_course(
             metallic: 0.15,
             ..default()
         })),
-        Transform::from_xyz(0.0, 2.0, 8.0),
+        Transform::from_translation(level.start()),
     ));
 
     commands.spawn((
@@ -52,23 +58,95 @@ fn setup_course(
         Transform::from_xyz(0.0, -0.25, 0.0),
     ));
 
-    for (position, size, color) in [
-        (
-            Vec3::new(0.0, 1.0, -12.0),
-            Vec3::new(8.0, 0.5, 5.0),
-            Color::srgb(0.2, 0.75, 0.45),
-        ),
-        (
-            Vec3::new(-7.0, 2.0, -20.0),
-            Vec3::new(5.0, 0.5, 7.0),
-            Color::srgb(1.0, 0.75, 0.12),
-        ),
-        (
-            Vec3::new(5.0, 3.0, -28.0),
-            Vec3::new(7.0, 0.5, 7.0),
-            Color::srgb(0.85, 0.32, 0.72),
-        ),
-    ] {
+    let platforms = match level.index {
+        2 => [
+            (
+                Vec3::new(0.0, 1.0, -12.0),
+                Vec3::new(8.0, 0.5, 5.0),
+                Color::srgb(0.2, 0.75, 0.45),
+            ),
+            (
+                Vec3::new(0.0, 2.0, -22.0),
+                Vec3::new(6.0, 0.5, 7.0),
+                Color::srgb(1.0, 0.75, 0.12),
+            ),
+            (
+                Vec3::new(0.0, 3.0, -32.0),
+                Vec3::new(7.0, 0.5, 7.0),
+                Color::srgb(0.85, 0.32, 0.72),
+            ),
+        ],
+        3 => [
+            (
+                Vec3::new(-8.0, 2.0, -4.0),
+                Vec3::new(5.0, 0.5, 6.0),
+                Color::srgb(0.2, 0.75, 0.45),
+            ),
+            (
+                Vec3::new(-2.0, 4.0, -14.0),
+                Vec3::new(4.0, 0.5, 5.0),
+                Color::srgb(1.0, 0.75, 0.12),
+            ),
+            (
+                Vec3::new(-8.0, 6.0, -28.0),
+                Vec3::new(7.0, 0.5, 7.0),
+                Color::srgb(0.85, 0.32, 0.72),
+            ),
+        ],
+        4 => [
+            (
+                Vec3::new(8.0, 2.0, -6.0),
+                Vec3::new(5.0, 0.5, 6.0),
+                Color::srgb(0.2, 0.75, 0.45),
+            ),
+            (
+                Vec3::new(2.0, 5.0, -16.0),
+                Vec3::new(4.0, 0.5, 5.0),
+                Color::srgb(1.0, 0.75, 0.12),
+            ),
+            (
+                Vec3::new(8.0, 5.0, -30.0),
+                Vec3::new(7.0, 0.5, 7.0),
+                Color::srgb(0.85, 0.32, 0.72),
+            ),
+        ],
+        5 => [
+            (
+                Vec3::new(6.0, 4.0, 0.0),
+                Vec3::new(6.0, 0.5, 6.0),
+                Color::srgb(0.2, 0.75, 0.45),
+            ),
+            (
+                Vec3::new(-2.0, 8.0, -18.0),
+                Vec3::new(5.0, 0.5, 6.0),
+                Color::srgb(1.0, 0.75, 0.12),
+            ),
+            (
+                Vec3::new(-8.0, 7.0, -34.0),
+                Vec3::new(7.0, 0.5, 7.0),
+                Color::srgb(0.85, 0.32, 0.72),
+            ),
+        ],
+        _ => [
+            (
+                Vec3::new(0.0, 1.0, -12.0),
+                Vec3::new(8.0, 0.5, 5.0),
+                Color::srgb(0.2, 0.75, 0.45),
+            ),
+            (
+                Vec3::new(-7.0, 2.0, -20.0),
+                Vec3::new(5.0, 0.5, 7.0),
+                Color::srgb(1.0, 0.75, 0.12),
+            ),
+            (
+                Vec3::new(5.0, 3.0, -28.0),
+                Vec3::new(7.0, 0.5, 7.0),
+                Color::srgb(0.85, 0.32, 0.72),
+            ),
+        ],
+    };
+
+    for (position, size, color) in platforms {
         commands.spawn((
             RigidBody::Static,
             Collider::cuboid(size.x, size.y, size.z),

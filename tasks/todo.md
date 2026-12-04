@@ -81,10 +81,10 @@
   - [ ] Replay, pause, restart, and completion flows work.
   - [ ] Presentation has no placeholder menu or debug-only elements.
 
-- [ ] **Task 12: Build speed/ramp course**
-- [ ] **Task 13: Build precision course**
-- [ ] **Task 14: Build aerial/trick course**
-- [ ] **Task 15: Build final combined course**
+- [x] **Task 12: Build speed/ramp course**
+- [x] **Task 13: Build precision course**
+- [x] **Task 14: Build aerial/trick course**
+- [x] **Task 15: Build final combined course**
   - Each course acceptance: distinct gameplay premise, clear route, optional risk/reward route, checkpoint/collectibles/finish, and replayability.
   - Verification: Automated setup checks and manual browser completion.
   - Dependencies: Vertical slice checkpoint.

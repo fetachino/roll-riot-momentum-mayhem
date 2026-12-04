@@ -14,6 +14,7 @@ The current build contains:
 - A prototype floating course
 - A smooth follow camera
 - A live title, HUD, pause, collectible, checkpoint, boost, and finish flow
+- Five selectable course configurations: Skyway, Boostline, Precision, Aerial, and Mayhem
 - Native and WebAssembly build paths
 
 This is an active vertical-slice build. It is not yet the complete five-level public release.

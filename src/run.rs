@@ -60,7 +60,8 @@ impl Plugin for RunPlugin {
     fn build(&self, app: &mut App) {
         app.init_resource::<RunStats>()
             .init_resource::<RunProgress>()
-            .add_systems(Startup, (setup_ui, setup_run_objects))
+            .add_systems(Startup, setup_ui)
+            .add_systems(OnEnter(crate::state::AppState::Playing), setup_run_objects)
             .add_systems(
                 Update,
                 (
@@ -104,7 +105,12 @@ fn setup_ui(mut commands: Commands) {
                 TextColor(Color::srgb(0.42, 0.86, 1.0)),
             ));
             parent.spawn((
-                Text::new("Press Enter to launch"),
+                Text::new("Choose: 1 Tutorial  2 Boost  3 Precision  4 Aerial  5 Mayhem"),
+                TextFont::from_font_size(20.0),
+                TextColor(Color::srgb(0.42, 0.86, 1.0)),
+            ));
+            parent.spawn((
+                Text::new("Press 1-5, then Enter to launch"),
                 TextFont::from_font_size(24.0),
                 TextColor(Color::WHITE),
             ));
@@ -202,17 +208,15 @@ fn setup_run_objects(
     mut commands: Commands,
     mut meshes: ResMut<Assets<Mesh>>,
     mut materials: ResMut<Assets<StandardMaterial>>,
+    level: Res<crate::levels::LevelSelection>,
+    mut loaded: ResMut<crate::levels::RunObjectsLoaded>,
 ) {
-    let ring_positions = [
-        Vec3::new(0.0, 2.0, 4.0),
-        Vec3::new(0.0, 2.5, -4.0),
-        Vec3::new(0.0, 3.5, -12.0),
-        Vec3::new(-4.0, 4.0, -18.0),
-        Vec3::new(-7.0, 4.5, -20.0),
-        Vec3::new(1.0, 5.5, -25.0),
-        Vec3::new(5.0, 5.5, -28.0),
-        Vec3::new(5.0, 5.5, -34.0),
-    ];
+    if loaded.0 {
+        return;
+    }
+    loaded.0 = true;
+
+    let ring_positions = level.ring_positions();
 
     for position in ring_positions {
         commands.spawn((
@@ -262,22 +266,23 @@ fn setup_run_objects(
             emissive: LinearRgba::rgb(0.1, 2.0, 0.7),
             ..default()
         })),
-        Transform::from_xyz(5.0, 6.0, -38.0),
+        Transform::from_translation(level.finish()),
     ));
 }
 
 fn reset_run(
     mut stats: ResMut<RunStats>,
     mut progress: ResMut<RunProgress>,
+    level: Res<crate::levels::LevelSelection>,
     player: Query<Entity, With<crate::movement::PlayerBall>>,
     mut commands: Commands,
 ) {
     *stats = RunStats::default();
-    progress.checkpoint = Vec3::new(0.0, 2.0, 8.0);
+    progress.checkpoint = level.start();
     if let Ok(entity) = player.single() {
         commands
             .entity(entity)
-            .insert(Transform::from_xyz(0.0, 2.0, 8.0));
+            .insert(Transform::from_translation(level.start()));
     }
 }
 
@@ -285,6 +290,7 @@ fn handle_run_navigation(
     keyboard: Res<ButtonInput<KeyCode>>,
     state: Res<State<AppState>>,
     mut next_state: ResMut<NextState<AppState>>,
+    mut level: ResMut<crate::levels::LevelSelection>,
     mut title: Query<
         &mut Visibility,
         (
@@ -322,6 +328,20 @@ fn handle_run_navigation(
         ),
     >,
 ) {
+    if *state == AppState::Title {
+        if keyboard.just_pressed(KeyCode::Digit1) {
+            level.index = 1;
+        } else if keyboard.just_pressed(KeyCode::Digit2) {
+            level.index = 2;
+        } else if keyboard.just_pressed(KeyCode::Digit3) {
+            level.index = 3;
+        } else if keyboard.just_pressed(KeyCode::Digit4) {
+            level.index = 4;
+        } else if keyboard.just_pressed(KeyCode::Digit5) {
+            level.index = 5;
+        }
+    }
+
     if *state == AppState::Title && keyboard.just_pressed(KeyCode::Enter) {
         next_state.set(AppState::Playing);
         if let Ok(mut visibility) = title.single_mut() {
@@ -358,6 +378,7 @@ fn handle_run_navigation(
 fn update_hud(
     state: Res<State<AppState>>,
     time: Res<Time>,
+    level: Res<crate::levels::LevelSelection>,
     mut stats: ResMut<RunStats>,
     mut text: Query<&mut Text, With<HudText>>,
 ) {
@@ -367,8 +388,11 @@ fn update_hud(
 
     if let Ok(mut text) = text.single_mut() {
         text.0 = format!(
-            "TIME {:.1}  |  SCORE {:04}  |  RINGS {}/8",
-            stats.elapsed_seconds, stats.score, stats.collectibles
+            "{}  |  TIME {:.1}  |  SCORE {:04}  |  RINGS {}/8",
+            level.name(),
+            stats.elapsed_seconds,
+            stats.score,
+            stats.collectibles
         );
     }
 }

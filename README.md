@@ -49,9 +49,13 @@ The deployable browser files are written to `dist/`.
 
 | Action | Keys |
 |---|---|
+| Start run / confirm | `Enter` |
+| Select course | `1`–`5` |
 | Accelerate / steer | `W`, `A`, `S`, `D` or arrow keys |
 | Brake | `Space` |
 | Jump | `E` |
+| Pause / resume | `Esc` |
+| Restart after finishing | `R` |
 
 ## Development setup
 
@@ -80,9 +84,10 @@ The project has deterministic unit tests for its first movement calculations and
 
 ## Known limitations
 
-- The browser build is an early physics prototype, not a complete game.
-- Collectibles, checkpoints, score, title UI, pause UI, audio, and all full levels are still in development.
-- Real gameplay screenshots and the public browser deployment are not yet verified.
+- This is a vertical slice. Five course configurations are playable, but they are tuning layouts rather than finished levels.
+- Collectibles, checkpoints, scoring, title, pause and results UI exist; audio, authored art, particles and landing/pickup feedback do not.
+- `GameSettings` exists in the data model, but there is no settings UI yet.
+- Gameplay has been exercised on the development machine only. Real screenshots and the public browser deployment are not yet verified.
 
 ## License
 
